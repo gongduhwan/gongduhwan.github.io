@@ -274,6 +274,16 @@
   .contact-box p { font-size: 14px; color: #D1D5DB; }
   footer { padding: 28px 0 16px; text-align: center; font-size: 12.5px; color: var(--muted); }
 
+  /* News */
+  .news-card { display: grid; gap: 0; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; text-decoration: none; }
+  @media (min-width: 760px) { .news-card { grid-template-columns: 1.05fr 1fr; } }
+  .news-card img { width: 100%; height: 100%; min-height: 210px; object-fit: cover; display: block; }
+  .news-body { padding: 20px 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .news-date { font-size: 12px; font-weight: 800; color: var(--kia-red); letter-spacing: .02em; }
+  .news-title { font-size: 19px; font-weight: 800; color: var(--kia-navy); line-height: 1.4; letter-spacing: -0.01em; }
+  .news-desc { font-size: 14px; color: var(--muted); }
+  .news-more { font-size: 13.5px; font-weight: 700; color: #1558B0; }
+
   /* Mobile Fixed Bottom Bar */
   .bottom-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -296,6 +306,7 @@
     <nav class="nav-links">
       <a href="#career">경력·수상</a>
       <a href="#deliveries">실제 출고후기</a>
+      <a href="#news">신차 소식</a>
       <a href="#lineup">전 차종 안내</a>
       <a href="#faq">자주 묻는 질문</a>
       <a href="#showroom">전시장</a>
@@ -400,7 +411,7 @@
       <p class="sec-sub">공두환 카마스터가 직접 검수하고 틴팅·매트 작업 후 인도한 실제 출고 차량입니다.</p>
     </div>
     <div class="filter-bar">
-      <button class="ftab active" onclick="filterDel('all', this)">전체 (11)</button>
+      <button class="ftab active" onclick="filterDel('all', this)">전체 (13)</button>
       <button class="ftab" onclick="filterDel('ev', this)">전기차 · PBV</button>
       <button class="ftab" onclick="filterDel('suv', this)">SUV · RV · 픽업</button>
       <button class="ftab" onclick="filterDel('sedan', this)">세단 · 경차 · 상용</button>
@@ -430,6 +441,10 @@
         <img src="assets/del_tasman.jpg" alt="타스만 블랙 4X">
         <div class="del-info"><div><div class="del-tag">픽업 · 26컷</div><div class="del-title">더 기아 타스만 블랙 4X</div><div class="del-meta">베드 라이너 · 틴팅 · 12km</div></div><div class="del-link">출고 후기 보기 →</div></div>
       </a>
+      <a class="del-card" data-cat="suv" href="https://blog.naver.com/tubi5585/224523924229" target="_blank">
+        <img src="assets/del_niro.jpg" alt="더 뉴 니로 하이브리드 화이트">
+        <div class="del-info"><div><div class="del-tag">하이브리드 · 19컷</div><div class="del-title">더 뉴 니로 하이브리드</div><div class="del-meta">화이트 외장 · 투톤 실내 · 3km</div></div><div class="del-link">출고 후기 보기 →</div></div>
+      </a>
       <a class="del-card" data-cat="suv" href="https://blog.naver.com/tubi5585/224525143156" target="_blank">
         <img src="assets/del_seltos.jpg" alt="신형 셀토스 화이트">
         <div class="del-info"><div><div class="del-tag">SUV · 25컷</div><div class="del-title">신형 셀토스 화이트</div><div class="del-meta">투톤 실내 · 트렁크 매트 · 6km</div></div><div class="del-link">출고 후기 보기 →</div></div>
@@ -437,6 +452,10 @@
       <a class="del-card" data-cat="sedan" href="https://blog.naver.com/tubi5585/224525505399" target="_blank">
         <img src="assets/del_k8.jpg" alt="더 뉴 K8 블랙">
         <div class="del-info"><div><div class="del-tag">세단 · 14컷</div><div class="del-title">더 뉴 K8 블랙</div><div class="del-meta">미세 스크래치 사전 발견·수정 인도</div></div><div class="del-link">출고 후기 보기 →</div></div>
+      </a>
+      <a class="del-card" data-cat="sedan" href="https://blog.naver.com/tubi5585/224521606533" target="_blank">
+        <img src="assets/del_k5.jpg" alt="기아 K5 1.6 가솔린 터보 베스트셀렉션">
+        <div class="del-info"><div><div class="del-tag">세단 · 검수 후기</div><div class="del-title">K5 1.6 가솔린 터보</div><div class="del-meta">베스트셀렉션 · 검수부터 인도까지</div></div><div class="del-link">출고 후기 보기 →</div></div>
       </a>
       <a class="del-card" data-cat="sedan" href="https://blog.naver.com/tubi5585/224524060003" target="_blank">
         <img src="assets/del_ray.jpg" alt="레이 X-Line 화이트 블랙 투톤">
@@ -451,6 +470,24 @@
         <div class="del-info"><div><div class="del-tag">상용 · 18컷</div><div class="del-title">봉고3 1톤 내장탑차</div><div class="del-meta">적재함 LED · 블랙박스 · 틴팅</div></div><div class="del-link">출고 후기 보기 →</div></div>
       </a>
     </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">신차 소식 · 신모델 안내</h2>
+      <p class="sec-sub">기아의 새 차 소식과 계약·출시 일정을 의정부 가능대리점 공두환 카마스터가 직접 해설합니다.</p>
+    </div>
+    <a class="news-card" href="news/pv5-cargo-hi-roof.html">
+      <img src="assets/pv5_hiroof_hero.jpg" alt="더 기아 PV5 카고 하이루프 스틸 그레이 외관">
+      <div class="news-body">
+        <div class="news-date">2026. 12. 22. 계약 개시 · 신규</div>
+        <div class="news-title">더 기아 PV5 카고 하이루프, 오늘부터 계약 시작<br>전고 2,200mm·적재 5,165ℓ·4,790만 원 총정리</div>
+        <div class="news-desc">카고 롱보다 295mm 높아진 전고로 카고룸에서 서서 작업. 1회 충전 340km, 패키지 옵션 5종 가격과 카마스터 추천 조합 3선까지 정리했습니다.</div>
+        <div class="news-more">자세히 보기 →</div>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -473,7 +510,7 @@
         <h3>전기차 · PBV 라인</h3>
         <p>국고·지자체 보조금, 충전 환경, 사업자 부가세 환급까지 반영해 실구매가를 안내합니다.</p>
         <div class="chip-list">
-          <span class="chip">EV3</span><span class="chip">EV6</span><span class="chip">EV9</span><span class="chip">PV5 패신저·카고</span>
+          <span class="chip">EV3</span><span class="chip">EV6</span><span class="chip">EV9</span><span class="chip">PV5 패신저·카고</span><span class="chip">PV5 카고 하이루프</span>
         </div>
       </div>
       <div class="card lineup-card">
