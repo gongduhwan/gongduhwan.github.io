@@ -90,6 +90,17 @@
         { "@type": "ListItem", "position": 5, "name": "더 뉴 쏘렌토 가격·실제 색상 비교", "url": "https://blog.naver.com/tubi5585/224523763910" },
         { "@type": "ListItem", "position": 6, "name": "타스만 가격·적재량·실제 색상 비교", "url": "https://blog.naver.com/tubi5585/224526476201" }
       ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "영상으로 보는 기아 기능 유튜브 쇼츠 (기아자동차영맨)",
+      "url": "https://gongduhwan.github.io/#shorts",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "기아 빌트인캠 증강현실(AR) 내비 실제 주행 화면", "url": "https://www.youtube.com/shorts/Nyrfg2ZxtNU" },
+        { "@type": "ListItem", "position": 2, "name": "기아 모니터링 옵션 후측방 모니터·서라운드뷰 실제 화면", "url": "https://www.youtube.com/shorts/8xNybrSZZUo" },
+        { "@type": "ListItem", "position": 3, "name": "기아 EV5 다이내믹 앰비언트 라이트 실제 작동", "url": "https://www.youtube.com/shorts/f1OOdlmv4Xc" },
+        { "@type": "ListItem", "position": 4, "name": "기아 오토홀드(AUTO HOLD) 실제 작동", "url": "https://www.youtube.com/shorts/Sr5sMMUBSaI" }
+      ]
     }
   ]
 }
@@ -307,6 +318,55 @@
   .guide-card .del-title { line-height: 1.35; }
   .guide-card .del-meta { line-height: 1.5; }
   .guide-foot { text-align: center; margin-top: 16px; font-size: 13.5px; font-weight: 700; color: #1558B0; }
+
+  /* YouTube Shorts */
+  .shorts-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 640px) { .shorts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .short-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .short-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+  .short-thumb { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; background: var(--kia-navy); }
+  .short-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .short-card:hover .short-thumb img { transform: scale(1.03); }
+  .short-flag {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    font-size: 11px; font-weight: 800; letter-spacing: .02em; line-height: 1;
+    background: var(--kia-red); color: #fff; padding: 5px 8px; border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .short-play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(200,16,46,0.92); box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s, background .15s;
+  }
+  .short-play::before {
+    content: ""; display: block; margin-left: 4px;
+    border-style: solid; border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent #fff;
+  }
+  @media (min-width: 900px) {
+    .short-play { width: 54px; height: 54px; }
+    .short-play::before { border-width: 11px 0 11px 18px; }
+  }
+  .short-card:hover .short-play { background: var(--kia-red); transform: translate(-50%, -50%) scale(1.06); }
+  .short-info { padding: 12px 14px 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .short-info .del-title { font-size: 14.5px; line-height: 1.4; }
+  .short-info .del-meta { line-height: 1.5; }
+  .short-info .del-link { margin-top: auto; padding-top: 4px; }
+  .shorts-foot { display: flex; justify-content: center; margin-top: 18px; }
+  .shorts-channel {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 11px 20px; border-radius: 999px;
+    background: var(--kia-navy); color: #fff; font-size: 14px; font-weight: 700;
+    transition: background .15s, transform .15s;
+  }
+  .shorts-channel:hover { background: var(--kia-navy-2); }
+  .shorts-channel:active { transform: scale(0.98); }
 
   /* Mobile Fixed Bottom Bar */
   .bottom-bar {
@@ -566,6 +626,72 @@
       </a>
     </div>
     <a class="guide-foot" href="https://blog.naver.com/tubi5585" target="_blank" rel="noopener">네이버 블로그 전체 글 35편 보기 →</a>
+  </div>
+</section>
+
+<section id="shorts">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">🎬 영상으로 보는 기아 기능 쇼츠</h2>
+      <p class="sec-sub">공두환 카마스터가 직접 촬영한 실제 차량 화면으로 기아 기능을 짧은 쇼츠로 확인하세요. 유튜브 '기아자동차영맨' 채널에 올라온 기능 설명 영상입니다.</p>
+    </div>
+    <div class="shorts-grid">
+      <a class="short-card" href="https://www.youtube.com/shorts/Nyrfg2ZxtNU" target="_blank" rel="noopener" aria-label="유튜브 쇼츠로 보기: 기아 빌트인캠 증강현실(AR) 내비 실제 주행 화면">
+        <div class="short-thumb">
+          <img src="https://i.ytimg.com/vi/Nyrfg2ZxtNU/oardefault.jpg" alt="기아 빌트인캠 증강현실(AR) 내비 실제 주행 화면 쇼츠 썸네일" width="1080" height="1920" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Nyrfg2ZxtNU/hqdefault.jpg'">
+          <span class="short-flag">Shorts</span>
+          <span class="short-play" aria-hidden="true"></span>
+        </div>
+        <div class="short-info">
+          <div class="del-tag">기아 기능 쇼츠 · 빌트인캠</div>
+          <div class="del-title">빌트인캠 증강현실(AR) 내비, 실제 주행 화면</div>
+          <div class="del-meta">실제 도로 위 파란 경로 안내 · 주행정보·가까운 충전소를 한 화면에서 확인</div>
+          <div class="del-link">쇼츠 보기 →</div>
+        </div>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/8xNybrSZZUo" target="_blank" rel="noopener" aria-label="유튜브 쇼츠로 보기: 기아 모니터링 옵션 후측방 모니터·서라운드뷰 실제 화면">
+        <div class="short-thumb">
+          <img src="https://i.ytimg.com/vi/8xNybrSZZUo/oardefault.jpg" alt="기아 모니터링 옵션 후측방 모니터·서라운드뷰 실제 화면 쇼츠 썸네일" width="1080" height="1920" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/8xNybrSZZUo/hqdefault.jpg'">
+          <span class="short-flag">Shorts</span>
+          <span class="short-play" aria-hidden="true"></span>
+        </div>
+        <div class="short-info">
+          <div class="del-tag">기아 기능 쇼츠 · 모니터링 옵션</div>
+          <div class="del-title">모니터링 옵션, 후측방 모니터·서라운드뷰 실제 화면</div>
+          <div class="del-meta">깜빡이에 연동되는 후측방 모니터 · 좁은 골목·주차할 때 내 차 주변 360° 한눈에</div>
+          <div class="del-link">쇼츠 보기 →</div>
+        </div>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/f1OOdlmv4Xc" target="_blank" rel="noopener" aria-label="유튜브 쇼츠로 보기: 기아 EV5 다이내믹 앰비언트 라이트 실제 작동">
+        <div class="short-thumb">
+          <img src="https://i.ytimg.com/vi/f1OOdlmv4Xc/oardefault.jpg" alt="기아 EV5 다이내믹 앰비언트 라이트 실제 작동 쇼츠 썸네일" width="1080" height="1920" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/f1OOdlmv4Xc/hqdefault.jpg'">
+          <span class="short-flag">Shorts</span>
+          <span class="short-play" aria-hidden="true"></span>
+        </div>
+        <div class="short-info">
+          <div class="del-tag">기아 기능 쇼츠 · EV5</div>
+          <div class="del-title">EV5 다이내믹 앰비언트 라이트 실제 작동</div>
+          <div class="del-meta">에어 X·어스 이상 기본 옵션 · 지하주차장에서 펼쳐지는 웰컴 라이트와 시동 OFF 굿바이 연출</div>
+          <div class="del-link">쇼츠 보기 →</div>
+        </div>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/Sr5sMMUBSaI" target="_blank" rel="noopener" aria-label="유튜브 쇼츠로 보기: 기아 오토홀드(AUTO HOLD) 실제 작동">
+        <div class="short-thumb">
+          <img src="https://i.ytimg.com/vi/Sr5sMMUBSaI/oardefault.jpg" alt="기아 오토홀드(AUTO HOLD) 실제 작동 쇼츠 썸네일" width="1080" height="1920" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Sr5sMMUBSaI/hqdefault.jpg'">
+          <span class="short-flag">Shorts</span>
+          <span class="short-play" aria-hidden="true"></span>
+        </div>
+        <div class="short-info">
+          <div class="del-tag">기아 기능 쇼츠 · 오토홀드</div>
+          <div class="del-title">오토홀드(AUTO HOLD) 실제 작동</div>
+          <div class="del-meta">신호 대기 때 브레이크에서 발을 떼도 차가 그대로 · 가속페달을 밟으면 부드럽게 출발</div>
+          <div class="del-link">쇼츠 보기 →</div>
+        </div>
+      </a>
+    </div>
+    <div class="shorts-foot">
+      <a class="shorts-channel" href="https://www.youtube.com/channel/UCbqY96v8XfQGrkr7ARCHLIw" target="_blank" rel="noopener">유튜브 '기아자동차영맨' 채널 보기 →</a>
+    </div>
   </div>
 </section>
 
