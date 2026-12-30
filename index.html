@@ -184,8 +184,8 @@
     display: flex; align-items: center; justify-content: space-between;
     height: 60px; gap: 12px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
-  .brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.25); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: clamp(13px, 3.6vw, 15px); white-space: nowrap; }
+  .brand img { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.25); }
   .nav-links { display: none; gap: 20px; font-size: 14px; color: #D1D5DB; }
   .nav-links a:hover { color: #fff; }
   .nav-cta {
@@ -194,6 +194,13 @@
     padding: 8px 14px; border-radius: 8px; white-space: nowrap;
   }
   @media (min-width: 768px) { .nav-links { display: flex; } }
+  @media (max-width: 430px) {
+    .nav-inner { gap: 8px; padding-left: 14px; padding-right: 14px; }
+    .brand { gap: 6px; }
+    .brand img { width: 30px; height: 30px; }
+    .nav-cta { padding: 8px 10px; }
+  }
+  @media (max-width: 340px) { .brand img { display: none; } }
 
   /* Hero */
   .hero {
@@ -220,7 +227,7 @@
   }
   .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .badge {
-    display: inline-block; font-size: 12px; font-weight: 600;
+    display: inline-block; font-size: 12.5px; font-weight: 600;
     padding: 5px 11px; border-radius: 999px;
     background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
     color: #F3F4F6;
@@ -247,7 +254,7 @@
   }
   .hero-card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
   .hero-card-top img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
-  .hero-card-list { list-style: none; font-size: 13.5px; color: #E5E7EB; display: grid; gap: 7px; }
+  .hero-card-list { list-style: none; font-size: 14px; color: #E5E7EB; display: grid; gap: 7px; }
   .hero-card-list li strong { color: var(--kia-gold); }
 
   /* Stats Strip */
@@ -262,7 +269,7 @@
   .stat-item { padding: 18px 16px; text-align: center; border-bottom: 1px solid var(--border); }
   @media (min-width: 720px) { .stat-item { border-bottom: none; border-right: 1px solid var(--border); } .stat-item:last-child { border-right: none; } }
   .stat-num { font-size: 20px; font-weight: 800; color: var(--kia-navy-2); }
-  .stat-label { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
   /* Sections */
   section { padding: 48px 0 8px; }
