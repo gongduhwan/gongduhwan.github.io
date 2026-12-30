@@ -189,6 +189,7 @@
   .nav-links { display: none; gap: 20px; font-size: 14px; color: #D1D5DB; }
   .nav-links a:hover { color: #fff; }
   .nav-cta {
+    display: inline-flex; align-items: center; min-height: 44px;
     background: var(--kia-red); color: #fff; font-weight: 700; font-size: 13px;
     padding: 8px 14px; border-radius: 8px; white-space: nowrap;
   }
@@ -211,11 +212,11 @@
   }
   .hero-content {
     position: relative; z-index: 2;
-    padding: 48px 0 44px;
+    padding: 48px 16px 44px;
     display: grid; gap: 28px; align-items: center;
   }
   @media (min-width: 820px) {
-    .hero-content { grid-template-columns: 1.35fr 0.85fr; padding: 72px 0 64px; }
+    .hero-content { grid-template-columns: 1.35fr 0.85fr; padding: 72px 20px 64px; }
   }
   .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .badge {
