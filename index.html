@@ -92,7 +92,7 @@
           "name": "기아자동차 신차 할인·프로모션 조건, 싸게 사는 방법은?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "2026년 12월 기준 기아 연말 프로모션(신기록 달성 기념·재고분 등)으로 쏘렌토·카니발·K5 최대 300만 원, 스포티지·K8·니로 최대 250만 원 할인이 있습니다. 하이브리드 5차종은 할인 대신 최대 48개월 무이자 할부를 선택할 수 있고, 하이브리드 개별소비세 감면(최대 70만 원)은 2026년 12월 31일 반출분까지 적용됩니다. 정확한 당월 조건과 재고는 전화(010-8588-8997)·카카오톡 1:1 상담(https://open.kakao.com/o/sYn9rX1i)으로 확인해 주시면 가장 유리한 조건으로 안내해 드립니다."
+            "text": "2027년 1월 기준 기아 구매조건은 HEV 개소세 특별지원 100만 원(K5 HEV·K8 HEV·니로·스포티지 HEV·쏘렌토 HEV), EV 웰컴 크레딧 20만 원 충전 크레딧, K5·스포티지 가솔린·LPG 특별혜택 100만 원, 신년맞이 전시차 특별혜택 40~80만 원, 카니발 다자녀 5%·10% 할인 등입니다. 생산월별 재고 할인은 전기차 최대 600만 원, K9 500만 원, 카니발 400만 원까지 있습니다. 2027년 1월 구매조건 전체는 홈페이지 안내(https://gongduhwan.github.io/news/2027-01-kia-purchase-conditions.html)에서 확인할 수 있고, 정확한 당월 조건과 재고는 전화(010-8588-8997)·카카오톡 1:1 상담(https://open.kakao.com/o/sYn9rX1i)으로 확인해 주시면 가장 유리한 조건으로 안내해 드립니다."
           }
         },
         {
@@ -100,7 +100,7 @@
           "name": "EV5·쏘렌토 등 기아 신차 빨리 출고하는 방법(납기 일정)은?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "12월 전차종 납기표(https://blog.naver.com/tubi5585/224532293019)에서 차종별 예상 납기를 바로 확인할 수 있습니다. 12월 기준 쏘렌토 하이브리드는 4~5주, EV5는 9개월가량으로 차종별 차이가 큽니다. 전기차 보조금은 차종별·지자체별로 보조금액이 다르고 공고·접수 시기도 달라서 확인해 드립니다. 전시차·즉시 확인 가능한 조건은 전화(010-8588-8997)·카카오톡으로 문의해 주세요."
+            "text": "2027년 1월 전차종 납기표(https://gongduhwan.github.io/news/2027-01-kia-delivery-schedule.html)에서 차종별 예상 납기를 바로 확인할 수 있습니다. 2027년 1월 4일 배정요청 기준으로 K5·K8·니로 HEV·스포티지·쏘렌토·카니발 일반은 4~5주, EV9은 1.5개월, EV4·EV6는 4개월, EV5·PV5 패신저·PV5 카고는 10개월입니다. 전기차 보조금은 차종별·지자체별로 보조금액이 다르고 공고·접수 시기도 달라서 확인해 드립니다. 전시차·즉시 확인 가능한 조건은 전화(010-8588-8997)·카카오톡으로 문의해 주세요."
           }
         },
         {
@@ -377,9 +377,18 @@
   .latest-date { font-size: 12px; color: var(--muted); }
   .latest-title { font-size: 14.5px; font-weight: 800; color: var(--kia-navy-2); line-height: 1.4; }
   .latest-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .latest-item.has-page { display: block; padding: 0; }
+  .latest-main { display: flex; gap: 14px; align-items: center; padding: 10px 14px 10px 10px; }
+  .latest-blog { display: inline-flex; align-items: center; gap: 5px; margin: -6px 14px 11px 10px; padding: 3px 10px; border-radius: 999px; background: #F1F5F9; font-size: 12px; font-weight: 700; color: #1558B0; }
+  .latest-blog::before { content: "📝"; font-size: 11px; }
+  .latest-page-tag { display: inline-block; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--kia-navy-2); padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .latest-item.has-page .latest-top { flex-wrap: wrap; row-gap: 2px; }
   @media (max-width: 520px) {
     .latest-item { gap: 10px; padding: 9px 11px 9px 9px; }
+    .latest-item.has-page { padding: 0; }
     .latest-item img { width: 92px; height: 69px; flex-basis: 92px; border-radius: 8px; }
+    .latest-main { gap: 10px; padding: 9px 11px 9px 9px; }
+    .latest-blog { margin: -5px 11px 9px 9px; font-size: 11.5px; }
     .latest-title { font-size: 13.5px; }
     .latest-desc { font-size: 12px; }
   }
@@ -653,25 +662,31 @@
   <div class="container">
     <div class="sec-head">
       <h2 class="sec-title">최신 블로그 글</h2>
-      <p class="sec-sub">기아 가격·프로모션·전시차·출고 후기 최신 소식은 네이버 블로그에 올라갑니다.</p>
+      <p class="sec-sub">기아 가격·프로모션·전시차·출고 후기 최신 소식은 네이버 블로그에 올라갑니다. 2027년 1월 구매조건·전차종 납기표는 홈페이지에서도 바로 보실 수 있습니다.</p>
     </div>
     <div class="latest-list">
-      <a class="latest-item" href="https://blog.naver.com/tubi5585/224539131083" target="_blank" rel="noopener">
-        <img src="assets/latest_jan2027_delivery.jpg" alt="2027년 1월 기아 전차종 납기표 EV·하이브리드·PV5 출고 대기기간 요약 카드" loading="lazy" width="640" height="480" decoding="async">
-        <div class="latest-body">
-          <div class="latest-top"><span class="latest-tag">기아 전차종 안내</span><span class="latest-date">2027. 1. 1.</span></div>
-          <div class="latest-title">2027년 1월 기아 전차종 납기표 총정리, EV·하이브리드·PV5 출고 대기기간</div>
-          <div class="latest-desc">2027년 1월 4일 배정요청 기준 K5·K8·니로 HEV 4~5주부터 EV5·PV5 패신저·카고 10개월까지 차종별 출고 대기기간 정리</div>
-        </div>
-      </a>
-      <a class="latest-item" href="https://blog.naver.com/tubi5585/224539113487" target="_blank" rel="noopener">
-        <img src="assets/latest_jan2027_promo.jpg" alt="2027년 1월 기아 구매조건 핵심 혜택 HEV 개소세·EV 웰컴 크레딧·카니발 다자녀 요약 카드" loading="lazy" width="640" height="480" decoding="async">
-        <div class="latest-body">
-          <div class="latest-top"><span class="latest-tag">프로모션 · 금융조건</span><span class="latest-date">2027. 1. 1.</span></div>
-          <div class="latest-title">2027년 1월 기아 구매조건 총정리, HEV 개소세 100만·EV 충전 크레딧·카니발 다자녀 10%</div>
-          <div class="latest-desc">HEV 개소세 지원 100만·EV 웰컴 크레딧 20만 충전·신년맞이 전시차 40~80만·카니발 다자녀 5%·10%까지 1월 조건 정리</div>
-        </div>
-      </a>
+      <div class="latest-item has-page">
+        <a class="latest-main" href="news/2027-01-kia-delivery-schedule.html">
+          <img src="assets/latest_jan2027_delivery.jpg" alt="2027년 1월 기아 전차종 납기표 EV·하이브리드·PV5 출고 대기기간 요약 카드" loading="lazy" width="640" height="480" decoding="async">
+          <div class="latest-body">
+            <div class="latest-top"><span class="latest-tag">기아 전차종 안내</span><span class="latest-date">2027. 1. 1.</span><span class="latest-page-tag">홈페이지 상세</span></div>
+            <div class="latest-title">2027년 1월 기아 전차종 납기표 총정리, EV·하이브리드·PV5 출고 대기기간</div>
+            <div class="latest-desc">2027년 1월 4일 배정요청 기준 K5·K8·니로 HEV 4~5주부터 EV5·PV5 패신저·카고 10개월까지 차종별 출고 대기기간 정리</div>
+          </div>
+        </a>
+        <a class="latest-blog" href="https://blog.naver.com/tubi5585/224539131083" target="_blank" rel="noopener">네이버 블로그에서 보기</a>
+      </div>
+      <div class="latest-item has-page">
+        <a class="latest-main" href="news/2027-01-kia-purchase-conditions.html">
+          <img src="assets/latest_jan2027_promo.jpg" alt="2027년 1월 기아 구매조건 핵심 혜택 HEV 개소세·EV 웰컴 크레딧·카니발 다자녀 요약 카드" loading="lazy" width="640" height="480" decoding="async">
+          <div class="latest-body">
+            <div class="latest-top"><span class="latest-tag">프로모션 · 금융조건</span><span class="latest-date">2027. 1. 1.</span><span class="latest-page-tag">홈페이지 상세</span></div>
+            <div class="latest-title">2027년 1월 기아 구매조건 총정리, HEV 개소세 100만·EV 충전 크레딧·카니발 다자녀 10%</div>
+            <div class="latest-desc">HEV 개소세 지원 100만·EV 웰컴 크레딧 20만 충전·신년맞이 전시차 40~80만·카니발 다자녀 5%·10%까지 1월 조건 정리</div>
+          </div>
+        </a>
+        <a class="latest-blog" href="https://blog.naver.com/tubi5585/224539113487" target="_blank" rel="noopener">네이버 블로그에서 보기</a>
+      </div>
       <a class="latest-item" href="https://blog.naver.com/tubi5585/224539061985" target="_blank" rel="noopener">
         <img src="assets/latest_ev_charging_2027.jpg" alt="전기차 공공 충전요금 5단계 요금표와 충전카드·집 밖 충전 팁 요약 카드" loading="lazy" width="640" height="480" decoding="async">
         <div class="latest-body">
@@ -844,11 +859,11 @@
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>Q. 기아자동차 신차 할인·프로모션 조건, 싸게 사는 방법은?</summary>
-        <p>2026년 12월 기준 기아 연말 프로모션(신기록 달성 기념·재고분 등)으로 쏘렌토·카니발·K5 최대 300만 원, 스포티지·K8·니로 최대 250만 원 할인이 있습니다. 하이브리드 5차종은 할인 대신 최대 48개월 무이자 할부를 선택할 수 있고, 하이브리드 개별소비세 감면(최대 70만 원)은 2026년 12월 31일 반출분까지 적용됩니다. 정확한 당월 조건과 재고는 전화(<a href="tel:010-8588-8997" style="color:var(--kia-red);text-decoration:underline;">010-8588-8997</a>)·카카오톡 1:1 상담(<a href="https://open.kakao.com/o/sYn9rX1i" target="_blank" rel="noopener" style="color:var(--kia-red);text-decoration:underline;">open.kakao.com/o/sYn9rX1i</a>)으로 확인해 주시면 가장 유리한 조건으로 안내해 드립니다.</p>
+        <p>2027년 1월 기준 기아 구매조건은 HEV 개소세 특별지원 100만 원(K5 HEV·K8 HEV·니로·스포티지 HEV·쏘렌토 HEV), EV 웰컴 크레딧 20만 원 충전 크레딧, K5·스포티지 가솔린·LPG 특별혜택 100만 원, 신년맞이 전시차 특별혜택 40~80만 원, 카니발 다자녀 5%·10% 할인 등입니다. 생산월별 재고 할인은 전기차 최대 600만 원, K9 500만 원, 카니발 400만 원까지 있습니다. 2027년 1월 구매조건 전체는 <a href="news/2027-01-kia-purchase-conditions.html" style="color:var(--kia-red);text-decoration:underline;">홈페이지 안내</a>에서 확인할 수 있고, 정확한 당월 조건과 재고는 전화(<a href="tel:010-8588-8997" style="color:var(--kia-red);text-decoration:underline;">010-8588-8997</a>)·카카오톡 1:1 상담(<a href="https://open.kakao.com/o/sYn9rX1i" target="_blank" rel="noopener" style="color:var(--kia-red);text-decoration:underline;">open.kakao.com/o/sYn9rX1i</a>)으로 확인해 주시면 가장 유리한 조건으로 안내해 드립니다.</p>
       </details>
       <details class="faq-item">
         <summary>Q. EV5·쏘렌토 등 기아 신차 빨리 출고하는 방법(납기 일정)은?</summary>
-        <p>12월 전차종 납기표(<a href="https://blog.naver.com/tubi5585/224532293019" target="_blank" rel="noopener" style="color:var(--kia-red);text-decoration:underline;">blog.naver.com/tubi5585/224532293019</a>)에서 차종별 예상 납기를 바로 확인할 수 있습니다. 12월 기준 쏘렌토 하이브리드는 4~5주, EV5는 9개월가량으로 차종별 차이가 큽니다. 전기차 보조금은 차종별·지자체별로 보조금액이 다르고 공고·접수 시기도 달라서 확인해 드립니다. 전시차·즉시 확인 가능한 조건은 전화(010-8588-8997)·카카오톡으로 문의해 주세요.</p>
+        <p>2027년 1월 전차종 납기표(<a href="news/2027-01-kia-delivery-schedule.html" style="color:var(--kia-red);text-decoration:underline;">gongduhwan.github.io/news/2027-01-kia-delivery-schedule.html</a>)에서 차종별 예상 납기를 바로 확인할 수 있습니다. 2027년 1월 4일 배정요청 기준으로 K5·K8·니로 HEV·스포티지·쏘렌토·카니발 일반은 4~5주, EV9은 1.5개월, EV4·EV6는 4개월, EV5·PV5 패신저·PV5 카고는 10개월입니다. 전기차 보조금은 차종별·지자체별로 보조금액이 다르고 공고·접수 시기도 달라서 확인해 드립니다. 전시차·즉시 확인 가능한 조건은 전화(010-8588-8997)·카카오톡으로 문의해 주세요.</p>
       </details>
       <details class="faq-item">
         <summary>Q. 쏘렌토·카니발·셀토스 등 신차 견적서는 어떻게 받나요?</summary>
